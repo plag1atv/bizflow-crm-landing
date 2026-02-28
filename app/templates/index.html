@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+{% block title %}BizFlow CRM — CRM для малого бизнеса{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__title">CRM для малого бизнеса без лишней сложности</h1>
+      <p class="hero__subtitle">
+        BizFlow CRM помогает вести клиентов, сделки и задачи в одном месте.
+        Порядок вместо таблиц, чатов и хаоса.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="{{ url_for('main.demo') }}">Попробовать демо</a>
+        <a class="btn btn--ghost" href="#lead">Запросить доступ</a>
+      </div>
+
+      <div class="hero__badges">
+        <span class="badge">Воронка продаж</span>
+        <span class="badge">Задачи и напоминания</span>
+        <span class="badge">Отчёты</span>
+      </div>
+    </div>
+
+    <div class="hero__card">
+      <div class="mock">
+        <div class="mock__top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="mock__title">BizFlow CRM — Dashboard</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__kpi">
+            <div class="kpi">
+              <div class="kpi__label">Сделки</div>
+              <div class="kpi__value" data-counter="24">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi__label">В работе</div>
+              <div class="kpi__value" data-counter="8">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi__label">Закрыто</div>
+              <div class="kpi__value" data-counter="5">0</div>
+            </div>
+          </div>
+          <div class="mock__list">
+            <div class="row">
+              <span>ООО “Ромашка”</span><span class="pill">Переговоры</span>
+            </div>
+            <div class="row">
+              <span>ИП Иванов</span><span class="pill">Счёт</span>
+            </div>
+            <div class="row">
+              <span>“СеверСтрой”</span><span class="pill">Договор</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc">
+        <div class="calc__title">Калькулятор экономии времени</div>
+        <div class="calc__grid">
+          <label class="field">
+            <span>Клиентов в месяц</span>
+            <input id="clientsInput" type="number" min="0" value="30" />
+          </label>
+
+          <label class="field">
+            <span>Минут на клиента сейчас</span>
+            <input id="minutesInput" type="number" min="0" value="15" />
+          </label>
+        </div>
+
+        <div class="calc__result">
+          Экономия: <strong><span id="hoursSaved">0</span></strong> часов / месяц
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" data-reveal>
+  <div class="container">
+    <h2 class="section__title">Всё, что нужно для продаж и работы с клиентами</h2>
+    <p class="section__subtitle">Основные блоки CRM, которые закрывают 80% задач малого бизнеса.</p>
+
+    <div class="grid grid--3">
+      <div class="card" data-reveal style="--d: 0ms">
+        <div class="card__title">Клиенты</div>
+        <div class="card__text">Единая база контактов, история общения, быстрый поиск.</div>
+      </div>
+      <div class="card" data-reveal style="--d: 80ms">
+        <div class="card__title">Сделки</div>
+        <div class="card__text">Воронка продаж, этапы, суммы, контроль статусов.</div>
+      </div>
+      <div class="card" data-reveal style="--d: 160ms">
+        <div class="card__title">Задачи</div>
+        <div class="card__text">Дедлайны, напоминания, распределение между сотрудниками.</div>
+      </div>
+      <div class="card" data-reveal style="--d: 240ms">
+        <div class="card__title">Шаблоны</div>
+        <div class="card__text">Быстрые сценарии: звонок → КП → счёт → договор.</div>
+      </div>
+      <div class="card" data-reveal style="--d: 320ms">
+        <div class="card__title">Отчёты</div>
+        <div class="card__text">Сводка по сделкам, конверсия, результаты за период.</div>
+      </div>
+      <div class="card" data-reveal style="--d: 400ms">
+        <div class="card__title">Интеграции</div>
+        <div class="card__text">Почта/Telegram/формы — подключаем позже, структура уже готова.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="how" data-reveal>
+  <div class="container">
+    <h2 class="section__title">Как это работает</h2>
+    <div class="grid grid--3">
+      <div class="step">
+        <div class="step__num">1</div>
+        <div class="step__title">Подключаете</div>
+        <div class="step__text">Создаёте аккаунт и настраиваете воронку.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <div class="step__title">Добавляете клиентов</div>
+        <div class="step__text">Импорт из таблицы или ручной ввод.</div>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <div class="step__title">Ведёте сделки</div>
+        <div class="step__text">Контроль задач, этапов и результатов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="integrations" data-reveal>
+  <div class="container">
+    <h2 class="section__title">Интеграции и автоматизация</h2>
+    <p class="section__subtitle">
+      BizFlow CRM легко встраивается в процессы малого бизнеса: заявки с сайта, уведомления, напоминания и отчёты —
+      всё собирается в одном месте.
+    </p>
+
+    <div class="grid grid--3">
+      <div class="card" data-reveal style="--d: 0ms">
+        <div class="card__title">Заявки с сайта</div>
+        <div class="card__text">
+          Лиды из форм автоматически попадают в CRM — без копирования и потери клиентов.
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d: 80ms">
+        <div class="card__title">Telegram-уведомления</div>
+        <div class="card__text">
+          Получайте уведомления о новых сделках и просроченных задачах прямо в Telegram.
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d: 160ms">
+        <div class="card__title">Автозадачи</div>
+        <div class="card__text">
+          “После звонка → создать задачу на КП”, “после КП → напомнить через 2 дня”.
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d: 240ms">
+        <div class="card__title">История действий</div>
+        <div class="card__text">
+          Все изменения фиксируются: кто и когда перевёл сделку, поставил задачу или изменил сумму.
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d: 320ms">
+        <div class="card__title">Отчёты по неделе</div>
+        <div class="card__text">
+          Автоматическая сводка: новые лиды, конверсия, сумма продаж и задачи “на сегодня”.
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--d: 400ms">
+        <div class="card__title">Готово к расширению</div>
+        <div class="card__text">
+          Этот лендинг уже подготовлен к следующему шагу — демо-кабинету CRM на Flask + SQLite.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" data-reveal>
+  <div class="container">
+    <h2 class="section__title">Тарифы</h2>
+    <p class="section__subtitle">Для портфолио — цены демонстрационные.</p>
+
+    <div class="grid grid--3">
+      <div class="price">
+        <div class="price__name">Starter</div>
+        <div class="price__value">0 €</div>
+        <ul class="price__list">
+          <li>1 пользователь</li>
+          <li>Клиенты + сделки</li>
+          <li>Базовые задачи</li>
+        </ul>
+        <a class="btn btn--ghost" href="#lead">Начать</a>
+      </div>
+
+      <div class="price price--best">
+        <div class="price__badge">Популярный</div>
+        <div class="price__name">Business</div>
+        <div class="price__value">19 €</div>
+        <ul class="price__list">
+          <li>до 5 пользователей</li>
+          <li>Воронка + отчёты</li>
+          <li>Напоминания</li>
+        </ul>
+        <a class="btn btn--primary" href="#lead">Выбрать</a>
+      </div>
+
+      <div class="price">
+        <div class="price__name">Pro</div>
+        <div class="price__value">49 €</div>
+        <ul class="price__list">
+          <li>до 20 пользователей</li>
+          <li>Интеграции</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a class="btn btn--ghost" href="#lead">Подключить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="faq" data-reveal>
+  <div class="container">
+    <h2 class="section__title">FAQ</h2>
+
+    <div class="faq">
+      <button class="faq__q" data-faq>
+        Это настоящий сервис?
+        <span class="faq__icon">+</span>
+      </button>
+      <div class="faq__a">
+        Это демо-проект для портфолио: лендинг на Flask + интерактив. Его легко расширить до полноценной CRM.
+      </div>
+
+      <button class="faq__q" data-faq>
+        Можно подключить Telegram-уведомления?
+        <span class="faq__icon">+</span>
+      </button>
+      <div class="faq__a">
+        Да. В обработчик формы /lead позже добавим отправку в Telegram или запись в базу данных.
+      </div>
+
+      <button class="faq__q" data-faq>
+        Подходит ли для малого бизнеса?
+        <span class="faq__icon">+</span>
+      </button>
+      <div class="faq__a">
+        Да: упор на простоту, быстрый старт и самые нужные функции без перегруза.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lead" data-reveal>
+  <div class="container">
+    <h2 class="section__title">Запросить доступ</h2>
+    <p class="section__subtitle">Оставьте контакты — получите ссылку на демо.</p>
+
+    <form class="form" action="{{ url_for('main.lead') }}" method="post" id="leadForm">
+      <label class="field">
+        <span>Имя *</span>
+        <input type="text" name="name" id="nameField" placeholder="Иван" required />
+      </label>
+
+      <label class="field">
+        <span>Email *</span>
+        <input type="email" name="email" id="emailField" placeholder="ivan@mail.com" required />
+      </label>
+
+      <label class="field">
+        <span>Компания</span>
+        <input type="text" name="company" placeholder="ООО Ромашка" />
+      </label>
+
+      <button class="btn btn--primary" type="submit">Отправить</button>
+      <div class="form__hint" id="formHint"></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

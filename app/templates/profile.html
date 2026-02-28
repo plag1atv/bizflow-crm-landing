@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Профиль — BizFlow CRM{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Профиль клиента</h1>
+    <p class="section__subtitle">Ваши данные в BizFlow CRM.</p>
+
+    <div class="profile" data-reveal>
+      <div class="card">
+        <div class="card__title">{{ user.name }}</div>
+        <div class="card__text">
+          <div class="kv"><span>Email:</span> <strong>{{ user.email }}</strong></div>
+          <div class="kv"><span>Компания:</span> <strong>{{ user.company or "—" }}</strong></div>
+          <div class="kv"><span>Дата регистрации:</span> <strong>{{ user.created_at }}</strong></div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn--ghost" href="{{ url_for('main.demo') }}">Перейти в демо</a>
+          <a class="btn btn--primary" href="{{ url_for('auth.logout') }}">Выйти</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}BizFlow CRM{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+
+<body>
+  <div class="bg-blobs">
+    <div class="blob" style="top:-180px; left:-160px;"></div>
+    <div class="blob blob--2" style="bottom:-220px; right:-180px;"></div>
+    <div class="blob blob--3" style="top:40%; left:60%;"></div>
+  </div>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <img class="brand__img" src="{{ url_for('static', filename='img/logo.svg') }}" alt="BizFlow CRM logo">
+        <span class="brand__name">BizFlow CRM</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav__link" href="#features">Функции</a>
+        <a class="nav__link" href="#how">Как работает</a>
+        <a class="nav__link" href="#integrations">Интеграции</a>
+        <a class="nav__link" href="#pricing">Тарифы</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--ghost" href="{{ url_for('main.demo') }}">Открыть демо</a>
+
+        {% if session.get('user_id') %}
+          <a class="btn btn--ghost" href="{{ url_for('auth.profile') }}">Профиль</a>
+          <a class="btn btn--primary" href="{{ url_for('auth.logout') }}">Выйти</a>
+        {% else %}
+          <a class="btn btn--ghost" href="{{ url_for('auth.login_page') }}">Вход</a>
+          <a class="btn btn--primary" href="{{ url_for('auth.register_page') }}">Регистрация</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="footer__brand footer__brand--row">
+          <img class="footer__logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="BizFlow CRM logo">
+          <span>BizFlow CRM</span>
+        </div>
+        <div class="footer__meta">CRM для малого бизнеса • Лендинг (Flask)</div>
+      </div>
+
+      <div class="footer__links">
+        <a href="#lead">Заявка</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

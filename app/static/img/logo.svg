@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="35" y1="35" x2="185" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4AA3FF"></stop>
+      <stop offset="1" stop-color="#2E7DFF"></stop>
+    </linearGradient>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"></feDropShadow>
+    </filter>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect x="30" y="30" width="160" height="160" rx="44" fill="url(#g1)" filter="url(#s)"></rect>
+
+  <!-- Flow arrow -->
+  <path d="M78 86c0-12 10-22 22-22h24c18 0 32 14 32 32 0 18-14 32-32 32h-10" stroke="rgba(255,255,255,0.92)" stroke-width="14" stroke-linecap="round"></path>
+  <path d="M118 154h-18c-12 0-22-10-22-22" stroke="rgba(255,255,255,0.92)" stroke-width="14" stroke-linecap="round"></path>
+
+  <!-- Small arrow head -->
+  <path d="M146 118l18 18-18 18" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <!-- Inner highlight -->
+  <path d="M55 75c8-18 26-30 48-30h22" stroke="rgba(255,255,255,0.20)" stroke-width="10" stroke-linecap="round"></path>
+</svg>

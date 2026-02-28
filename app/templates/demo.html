@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Демо — BizFlow CRM{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Демо-страница</h1>
+    <p class="section__subtitle">
+      Здесь будет личный кабинет CRM. Пока это заглушка для портфолио.
+    </p>
+
+    <div class="demo">
+      <div class="card">
+        <div class="card__title">Что можно добавить дальше</div>
+        <div class="card__text">
+          <ul class="list">
+            <li>SQLite + SQLAlchemy (клиенты/сделки/задачи)</li>
+            <li>Авторизация (Flask-Login)</li>
+            <li>Kanban-воронка сделок</li>
+            <li>Интеграции (Telegram/email)</li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="btn btn--primary" href="{{ url_for('main.index') }}">Вернуться на лендинг</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

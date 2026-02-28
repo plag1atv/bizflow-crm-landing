@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Вход — BizFlow CRM{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Вход</h1>
+    <p class="section__subtitle">Войдите, чтобы открыть профиль клиента.</p>
+
+    <div class="auth">
+      <form class="form" method="post" action="{{ url_for('auth.login_submit') }}">
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <label class="field">
+          <span>Email *</span>
+          <input type="email" name="email" value="{{ email|default('') }}" required>
+        </label>
+
+        <label class="field">
+          <span>Пароль *</span>
+          <input type="password" name="password" required>
+        </label>
+
+        <button class="btn btn--primary" type="submit">Войти</button>
+        <div class="muted">
+          Нет аккаунта? <a href="{{ url_for('auth.register_page') }}">Зарегистрироваться</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

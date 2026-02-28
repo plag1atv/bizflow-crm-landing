@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — BizFlow CRM{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Регистрация</h1>
+    <p class="section__subtitle">Создайте аккаунт и получите доступ к профилю клиента.</p>
+
+    <div class="auth">
+      <form class="form" method="post" action="{{ url_for('auth.register_submit') }}">
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <label class="field">
+          <span>Имя *</span>
+          <input type="text" name="name" value="{{ name|default('') }}" required>
+        </label>
+
+        <label class="field">
+          <span>Email *</span>
+          <input type="email" name="email" value="{{ email|default('') }}" required>
+        </label>
+
+        <label class="field">
+          <span>Компания</span>
+          <input type="text" name="company" value="{{ company|default('') }}">
+        </label>
+
+        <label class="field">
+          <span>Пароль *</span>
+          <input type="password" name="password" required>
+        </label>
+
+        <label class="field">
+          <span>Повтор пароля *</span>
+          <input type="password" name="password2" required>
+        </label>
+
+        <button class="btn btn--primary" type="submit">Создать аккаунт</button>
+        <div class="muted">
+          Уже есть аккаунт? <a href="{{ url_for('auth.login_page') }}">Войти</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

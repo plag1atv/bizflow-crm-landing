@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Спасибо — BizFlow CRM{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">Спасибо, {{ name }}!</h1>
+    <p class="section__subtitle">
+      Заявка принята. В демо-проекте это имитация обработки — дальше можно подключить базу данных или Telegram.
+    </p>
+
+    <a class="btn btn--primary" href="{{ url_for('main.index') }}">На главную</a>
+  </div>
+</section>
+{% endblock %}
